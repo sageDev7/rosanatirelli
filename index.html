@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rosana Tirelli | Abogada & Coach Jurídico — Familia, Sucesiones y Laboral</title>
+  <meta name="description" content="Abogada especializada en Derecho de Familia, Sucesiones y Laboral. Coach Certificada ICF. Más de 15 años acompañando procesos legales con empatía en Buenos Aires." />
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Dancing+Script:wght@500;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --beige:     #dcccbf;
+      --beige-lt:  #e8ddd4;
+      --beige-pale:#f2ece6;
+      --text:      #545454;
+      --text-lt:   #5e5e5e;
+      --white:     #ffffff;
+      --accent:    #545454;
+      --border:    rgba(84,84,84,0.14);
+
+      --serif:  'Playfair Display', Georgia, serif;
+      --script: 'Dancing Script', cursive;
+      --body:   'Jost', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); background: var(--beige-pale); color: var(--text); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* UTILS */
+    .eyebrow {
+      font-family: var(--body);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .script {
+      font-family: var(--script);
+      font-size: 1.5em;
+      color: var(--accent);
+      line-height: 1.2;
+      display: block;
+    }
+    .divider { width: 34px; height: 1px; background: var(--accent); display: block; margin: 0.9rem 0 1.3rem; }
+    .divider.center { margin-left: auto; margin-right: auto; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-family: var(--body); font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 0.88rem 2rem; cursor: pointer; border: none; transition: all 0.28s;
+    }
+    .btn-rose { background: var(--accent); color: var(--white); }
+    .btn-rose:hover { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(164,112,96,0.22); }
+    .btn-outline { background: transparent; color: var(--text); border: 1.5px solid rgba(84,84,84,0.5); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* HEADER */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 1.4rem 5%;
+      display: flex; align-items: center;
+      transition: background 0.35s, box-shadow 0.35s;
+    }
+    header.scrolled { background: var(--beige-pale); box-shadow: 0 1px 16px rgba(84,84,84,0.09); }
+    .h-logo {
+      height: 44px; opacity: 0; pointer-events: none; transition: opacity 0.35s; flex-shrink: 0;
+    }
+    header.scrolled .h-logo { opacity: 1; pointer-events: auto; }
+    nav {
+      display: flex; align-items: center; gap: 1.8rem;
+      flex: 1; justify-content: center;
+    }
+    nav a {
+      font-family: var(--body); font-size: 0.72rem; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-lt); transition: color 0.25s;
+    }
+    nav a:hover { color: var(--accent); }
+    .h-cta { margin-left: 1.2rem; }
+
+    /* Hamburger */
+    #hamburger {
+      display: none; position: fixed; right: 5%; top: 0;
+      height: calc(1.4rem * 2 + 44px);
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; z-index: 10000; background: none; border: none; padding: 4px;
+    }
+    #hamburger span { display: block; width: 22px; height: 1.5px; background: var(--text); transition: all 0.3s; transform-origin: center; }
+    #hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    #hamburger.open span:nth-child(2) { opacity: 0; }
+    #hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    #mobile-nav {
+      position: fixed; top: 0; right: 0; width: 78%; max-width: 300px; height: 100vh;
+      background: var(--beige-pale); border-left: 1px solid var(--border);
+      z-index: 9998; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; gap: 2rem;
+      transform: translateX(100%); transition: transform 0.38s cubic-bezier(.77,0,.175,1);
+    }
+    #mobile-nav.open { transform: translateX(0); }
+    #mobile-nav a { font-family: var(--body); font-size: 0.82rem; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text); transition: color 0.25s; }
+    #mobile-nav a:hover { color: var(--accent); }
+    .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(84,84,84,0.3); z-index: 9997; }
+    .nav-overlay.open { display: block; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh; display: flex; align-items: center;
+      padding: 120px 5% 80px; position: relative; overflow: hidden;
+      background: var(--beige);
+    }
+    #hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1566041510639-8d95a2490bfb?w=1600&q=80');
+      background-size: cover; background-position: center;
+      filter: grayscale(100%); opacity: 1;
+    }
+    #hero::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(242,236,230,0.78); mix-blend-mode: multiply;
+    }
+    /* Ornamento floral decorativo SVG esquina */
+    .hero-ornament {
+      position: absolute; bottom: -20px; right: -20px;
+      width: 380px; opacity: 0.12; z-index: 1; pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+    }
+    .hero-text .logo-wrap { margin-bottom: 2rem; }
+    .hero-text .logo-wrap img { height: 80px; }
+    .hero-text h1 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.5vw, 4rem);
+      font-weight: 900; line-height: 1.05; color: var(--text); margin-bottom: 0.4rem;
+    }
+    .hero-text h1 .script-line {
+      font-family: var(--script); font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 600; color: var(--accent); display: block; line-height: 1.2;
+    }
+    .hero-tagline {
+      font-family: var(--body); font-size: 0.95rem; font-weight: 400; line-height: 1.85;
+      color: var(--text); margin: 1.4rem 0 2.2rem; max-width: 420px;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.4rem;
+    }
+    .badge {
+      font-family: var(--body); font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 0.4rem 0.9rem; border: 1px solid var(--border);
+      color: var(--text); background: rgba(255,255,255,0.85);
+    }
+    .hero-ctas { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .hero-photo {
+      position: relative; display: flex; justify-content: center;
+    }
+    .hero-photo-inner {
+      width: 420px; max-width: 100%;
+      position: relative;
+    }
+    .hero-photo-inner::before {
+      content: ''; position: absolute;
+      top: 20px; left: 20px; right: -20px; bottom: -20px;
+      border: 1px solid rgba(164,112,96,0.3); z-index: 0;
+    }
+    .hero-photo-inner img {
+      width: 100%; height: 520px; object-fit: cover; object-position: top;
+      position: relative; z-index: 1;
+      filter: sepia(8%) contrast(1.03);
+    }
+    .hero-quote {
+      position: absolute; bottom: -24px; left: -24px; z-index: 2;
+      background: var(--white); padding: 1.2rem 1.6rem;
+      box-shadow: 0 8px 32px rgba(84,84,84,0.1);
+      max-width: 240px;
+    }
+    .hero-quote p {
+      font-family: var(--script); font-size: 1.1rem; color: var(--accent); line-height: 1.3;
+    }
+    .hero-quote span {
+      display: block; margin-top: 0.5rem;
+      font-family: var(--body); font-size: 0.6rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--text-lt);
+    }
+
+    /* SOBRE MÍ */
+    #sobre {
+      background: var(--white); padding: 90px 5%;
+    }
+    .sobre-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: start;
+    }
+    .sobre-text h2 {
+      font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 700; line-height: 1.15; color: var(--text);
+    }
+    .sobre-text h2 .script { font-size: 1.2em; margin-top: 0.1rem; }
+    .sobre-text p {
+      font-size: 0.9rem; font-weight: 300; line-height: 1.85;
+      color: var(--text-lt); margin-top: 1rem;
+    }
+    .sobre-text .btn { margin-top: 2rem; }
+    .sobre-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .sobre-card {
+      background: var(--beige-pale); border: 1px solid var(--border);
+      padding: 1.8rem 1.5rem; transition: border-color 0.25s;
+    }
+    .sobre-card:hover { border-color: rgba(164,112,96,0.35); }
+    .sobre-card i { font-size: 1.2rem; color: var(--accent); margin-bottom: 0.8rem; }
+    .sobre-card h4 {
+      font-family: var(--serif); font-size: 1rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.4rem;
+    }
+    .sobre-card p { font-size: 0.8rem; font-weight: 300; color: var(--text-lt); line-height: 1.6; }
+
+    /* ESPECIALIDADES */
+    #especialidades { padding: 90px 5%; background: var(--beige-lt); position: relative; overflow: hidden; }
+    .espec-inner { max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 3.5rem; }
+    .section-header h2 {
+      font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 3rem);
+      font-weight: 700; color: var(--text); line-height: 1.15;
+    }
+    #proceso .section-header h2 { color: var(--white); text-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+    #proceso .section-header h2 .script { color: var(--white); }
+    #proceso .section-header p { color: rgba(255,255,255,0.85); }
+    #proceso .section-header .eyebrow { color: var(--white); opacity: 0.8; }
+    #proceso .divider { background: rgba(255,255,255,0.6); }
+    .section-header h2 .script { font-size: 1.15em; }
+    .section-header p { font-size: 0.88rem; font-weight: 300; color: var(--text-lt); line-height: 1.8; margin-top: 0.6rem; }
+    .espec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .espec-card {
+      background: var(--white); padding: 2.2rem 1.8rem;
+      border: 1px solid var(--border); position: relative; overflow: hidden;
+      transition: all 0.28s;
+    }
+    .espec-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+    }
+    .espec-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(84,84,84,0.08); }
+    .espec-card:hover::after { transform: scaleX(1); }
+    .espec-num {
+      font-family: var(--serif); font-size: 3rem; font-weight: 900;
+      color: var(--beige); line-height: 1; margin-bottom: 0.8rem; opacity: 0.5;
+    }
+    .espec-card h3 {
+      font-family: var(--serif); font-size: 1.15rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .espec-card ul { margin-top: 0.6rem; }
+    .espec-card ul li {
+      font-size: 0.82rem; font-weight: 300; color: var(--text-lt);
+      line-height: 1.5; padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(84,84,84,0.06);
+      display: flex; gap: 0.6rem; align-items: flex-start;
+    }
+    .espec-card ul li:last-child { border-bottom: none; }
+    .espec-card ul li i { color: var(--accent); font-size: 0.55rem; margin-top: 0.4rem; flex-shrink: 0; }
+
+    /* PROCESO */
+    #proceso { padding: 0; position: relative; overflow: hidden; }
+    #proceso {
+      position: relative; overflow: hidden; padding: 90px 5%;
+      text-align: center;
+    }
+    #proceso::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1600&q=80');
+      background-size: cover; background-position: center;
+      filter: grayscale(100%);
+    }
+    #proceso::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(220,204,191,0.88); mix-blend-mode: multiply;
+    }
+    .proceso-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; }
+    .pasos-wrap { margin-top: 3rem; }
+    .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .paso {
+      padding: 2.4rem 1.8rem; background: var(--white); border: 1px solid rgba(84,84,84,0.1); border-right: none;
+      position: relative; transition: background 0.28s;
+    }
+    .paso:last-child { border-right: 1px solid rgba(84,84,84,0.1); }
+    .paso:hover { background: var(--beige-pale); }
+    .paso-num {
+      font-family: var(--serif); font-size: 3.2rem; font-weight: 900;
+      color: var(--beige); line-height: 1; margin-bottom: 0.9rem;
+    }
+    .paso h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .paso p { font-size: 0.82rem; font-weight: 400; color: var(--text); line-height: 1.7; }
+
+    /* CTA */
+    #cta {
+      padding: 90px 5%; background: var(--beige); text-align: center;
+      position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1566041510639-8d95a2490bfb?w=1600&q=80');
+      background-size: cover; background-position: center;
+      filter: grayscale(100%); opacity: 1;
+    }
+    #cta::after {
+      content: ''; position: absolute; inset: 0;
+      background: rgba(242,236,230,0.78); mix-blend-mode: multiply;
+    }
+    .cta-inner { position: relative; z-index: 2; max-width: 600px; margin: 0 auto; }
+    #cta h2 { font-family: var(--serif); font-size: clamp(1.9rem, 3.5vw, 3rem); font-weight: 700; color: var(--text); line-height: 1.15; }
+    #cta h2 .script { font-size: 1.15em; }
+    #cta p { font-size: 0.9rem; font-weight: 400; color: var(--text); line-height: 1.8; margin: 1rem 0 2.2rem; }
+    .cta-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+    .cta-btns .btn-outline { background: var(--white); color: var(--text); border: 1.5px solid var(--white); }
+    .cta-btns .btn-outline:hover { background: var(--beige-lt); border-color: var(--beige-lt); color: var(--text); transform: translateY(-2px); }
+
+    /* TESTIMONIOS */
+    #testimonios { padding: 90px 5%; background: var(--white); overflow: hidden; }
+    .test-inner { max-width: 1100px; margin: 0 auto; }
+    .carousel-wrap { position: relative; }
+    .carousel-track-outer { overflow: hidden; }
+    .carousel-track {
+      display: flex; gap: 1.5rem;
+      transition: transform 0.48s cubic-bezier(.4,0,.2,1);
+    }
+    .test-card {
+      flex: 0 0 calc(33.333% - 16px);
+      background: var(--beige-pale); border: 1px solid var(--border);
+      padding: 2rem; position: relative;
+    }
+    .test-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .test-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--beige); border: 2px solid var(--beige);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 700; color: var(--accent);
+      flex-shrink: 0; overflow: hidden;
+    }
+    .test-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .test-name { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--text); }
+    .test-stars { display: flex; gap: 2px; margin-top: 0.2rem; }
+    .test-stars i { color: var(--accent); font-size: 0.7rem; }
+    .test-body {
+      font-size: 0.86rem; font-weight: 300; line-height: 1.75;
+      color: var(--text-lt); font-style: italic;
+    }
+    .test-quote {
+      font-family: var(--serif); font-size: 3rem; color: var(--beige);
+      line-height: 0.5; margin-bottom: 0.8rem; opacity: 0.5;
+    }
+    .carousel-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1rem; margin-top: 2.5rem;
+    }
+    .carousel-btn {
+      width: 40px; height: 40px; border: 1px solid var(--border);
+      background: none; cursor: pointer; color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: all 0.25s;
+    }
+    .carousel-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .carousel-dots { display: flex; gap: 0.5rem; }
+    .carousel-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--text-lt); opacity: 0.5; cursor: pointer; transition: all 0.25s;
+    }
+    .carousel-dot.active { opacity: 1; background: var(--accent); width: 20px; border-radius: 3px; }
+
+    /* INSTAGRAM */
+    #instagram { padding: 90px 5%; background: var(--beige-lt); }
+    .ig-inner { max-width: 1100px; margin: 0 auto; }
+    .ig-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem; margin-top: 1rem; align-items: start;
+    }
+    .ig-frame { width: 100%; overflow: hidden; }
+    .ig-frame .instagram-media { margin: 0 !important; max-width: 100% !important; min-width: 0 !important; width: 100% !important; }
+    .ig-cta { text-align: center; margin-top: 2rem; }
+    .ig-handle {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-family: var(--body); font-size: 0.78rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--accent);
+      transition: opacity 0.25s;
+    }
+    .ig-handle:hover { opacity: 0.7; }
+
+    /* CONTACTO */
+    #contacto {
+      padding: 90px 5%; background: var(--white);
+      position: relative; overflow: hidden;
+    }
+    .contacto-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 5rem; align-items: start;
+    }
+    .contacto-info h2 {
+      font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700; color: var(--text); line-height: 1.15;
+    }
+    .contacto-info h2 .script { font-size: 1.1em; }
+    .contacto-info > p {
+      font-size: 0.88rem; font-weight: 300; line-height: 1.85;
+      color: var(--text-lt); margin-bottom: 2rem;
+    }
+    .c-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.2rem; }
+    .c-icon {
+      width: 38px; height: 38px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; color: var(--accent); font-size: 0.9rem; transition: border-color 0.25s;
+    }
+    .c-item:hover .c-icon { border-color: var(--accent); }
+    .c-txt span {
+      display: block; font-family: var(--body); font-size: 0.62rem;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.15rem;
+    }
+    .c-txt p { font-size: 0.87rem; color: var(--text); }
+    .contacto-form { background: var(--beige-pale); border: 1px solid var(--border); padding: 2.6rem; }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .f-group { margin-bottom: 1rem; }
+    .f-group label {
+      display: block; font-family: var(--body); font-size: 0.62rem;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.4rem;
+    }
+    .f-group input, .f-group select, .f-group textarea {
+      width: 100%; padding: 0.8rem 1rem;
+      background: var(--white); border: 1px solid var(--border);
+      color: var(--text); font-family: var(--body); font-size: 0.87rem;
+      outline: none; transition: border-color 0.25s; appearance: none;
+    }
+    .f-group input::placeholder, .f-group textarea::placeholder { color: rgba(84,84,84,0.3); }
+    .f-group input:focus, .f-group select:focus, .f-group textarea:focus { border-color: var(--accent); }
+    .f-group select option { background: var(--white); }
+    .f-group textarea { resize: vertical; min-height: 110px; }
+    .f-submit { width: 100%; margin-top: 0.5rem; justify-content: center; }
+
+    /* MAPA */
+    #mapa { height: 380px; }
+    #mapa iframe { width: 100%; height: 100%; border: none; filter: sepia(20%) contrast(0.9) brightness(1.05); }
+
+    /* FOOTER */
+    footer {
+      background: var(--beige); padding: 52px 5% 26px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem; margin-bottom: 2.6rem;
+    }
+    .footer-brand img { height: 52px; margin-bottom: 1rem; }
+    .footer-brand p { font-size: 0.82rem; font-weight: 300; color: var(--text-lt); line-height: 1.7; margin-bottom: 1.2rem; }
+    .f-socials { display: flex; gap: 0.5rem; }
+    .f-social {
+      width: 30px; height: 30px; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-lt); font-size: 0.8rem; transition: all 0.25s;
+    }
+    .f-social:hover { border-color: var(--accent); color: var(--accent); }
+    .footer-col h4 {
+      font-family: var(--body); font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.1rem;
+    }
+    .footer-col li { margin-bottom: 0.45rem; }
+    .footer-col li a { font-size: 0.82rem; font-weight: 300; color: var(--text-lt); transition: color 0.25s; }
+    .footer-col li a:hover { color: var(--accent); }
+    .footer-bottom {
+      border-top: 1px solid var(--border); padding-top: 1.3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 0.5rem;
+    }
+    .footer-bottom p { font-size: 0.73rem; color: var(--text-lt); }
+    .footer-bottom a { color: var(--accent); }
+
+    /* WA FLOAT */
+    .wa-float {
+      position: fixed; bottom: 26px; right: 26px;
+      width: 52px; height: 52px; border-radius: 50%;
+      background: #25D366;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); font-size: 1.4rem; z-index: 999;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+      animation: wapulse 2.5s infinite; transition: transform 0.25s;
+    }
+    .wa-float:hover { transform: scale(1.08); }
+    @keyframes wapulse {
+      0%,100% { box-shadow: 0 4px 16px rgba(37,211,102,0.3); }
+      50%      { box-shadow: 0 4px 26px rgba(37,211,102,0.55), 0 0 0 7px rgba(37,211,102,0.07); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+      .hero-tagline { margin-left: auto; margin-right: auto; }
+      .hero-badges { justify-content: center; }
+      .hero-ctas { justify-content: center; }
+      .hero-text .logo-wrap { text-align: center; }
+      .hero-text .logo-wrap img { display: block; margin: 0 auto; }
+      .hero-photo { display: none; }
+      .sobre-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .sobre-text h2 { text-align: center; }
+      .sobre-text h2 .script { text-align: center; }
+      .sobre-text .eyebrow { text-align: center; }
+      .sobre-text .divider { margin-left: auto; margin-right: auto; }
+      .sobre-text .btn { display: flex; justify-content: center; width: fit-content; margin-left: auto; margin-right: auto; }
+      .espec-grid { grid-template-columns: repeat(2, 1fr); }
+      .pasos { grid-template-columns: repeat(2, 1fr); }
+      .paso { border-right: 1px solid var(--border); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .contacto-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .test-card { flex: 0 0 calc(50% - 0.75rem); }
+    }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      #hamburger { display: flex; }
+      header { display: flex; justify-content: center; }
+      .h-logo { display: block; margin: 0 auto; }
+      .espec-grid { grid-template-columns: 1fr; }
+      .pasos { grid-template-columns: 1fr; }
+      .sobre-cards { grid-template-columns: 1fr; }
+      .ig-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; text-align: center; }
+      .footer-brand img { margin: 0 auto 1rem; }
+      .f-socials { justify-content: center; }
+      .footer-bottom { justify-content: center; text-align: center; }
+      .test-card { flex: 0 0 100%; }
+      #hero { padding-top: 80px; }
+      #sobre, #especialidades, #proceso, #cta, #testimonios, #instagram, #contacto { padding: 65px 5%; }
+      .f-row { grid-template-columns: 1fr; }
+      .contacto-form { padding: 1.8rem; }
+      .contacto-info h2, .contacto-info > p, .contacto-info .eyebrow { text-align: center; }
+      .divider { margin-left: auto; margin-right: auto; }
+      .c-item { flex-direction: column; align-items: center; text-align: center; }
+      .footer-col { text-align: center; }
+      #mapa { height: 280px; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="header">
+  <img src="./logo.png" alt="Rosana Tirelli" class="h-logo" />
+  <nav>
+    <a href="#sobre">Sobre mí</a>
+    <a href="#especialidades">Especialidades</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#instagram">Instagram</a>
+    <a href="#contacto" class="btn btn-rose h-cta">Agendá tu consulta</a>
+  </nav>
+</header>
+
+<button id="hamburger" aria-label="Menú"><span></span><span></span><span></span></button>
+<div class="nav-overlay" id="nav-overlay"></div>
+<nav id="mobile-nav">
+  <a href="#sobre">Sobre mí</a>
+  <a href="#especialidades">Especialidades</a>
+  <a href="#proceso">Proceso</a>
+  <a href="#testimonios">Testimonios</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="logo-wrap">
+        <img src="./logo.png" alt="Rosana Tirelli" />
+      </div>
+      <span class="eyebrow">Abogada & Coach Jurídico — Buenos Aires</span>
+      <h1>
+        ROSANA<br/>TIRELLI
+        <span class="script-line">el conflicto es el comienzo</span>
+      </h1>
+      <p class="hero-tagline">Abogada especializada en Familia, Sucesiones y Laboral. Coach Certificada ICF. Más de 15 años acompañando procesos legales con empatía, claridad y compromiso real.</p>
+      <div class="hero-badges">
+        <span class="badge">Master Derecho de Familia</span>
+        <span class="badge">Coach ICF Certificada</span>
+        <span class="badge">+15 años de experiencia</span>
+        <span class="badge">Prov. Buenos Aires</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="#contacto" class="btn btn-rose">
+          <i class="fa-brands fa-whatsapp"></i> Agendá tu consulta
+        </a>
+        <a href="#sobre" class="btn btn-outline">Conocé mi enfoque</a>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="hero-photo-inner">
+        <img src="./abogada.webp" alt="Rosana Tirelli — Abogada y Coach Jurídico" />
+        <div class="hero-quote">
+          <p>"Soluciones Claras, Estrategias Firmes"</p>
+          <span>— Rosana Tirelli</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-text">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>
+        Soy Rosana
+        <span class="script">abogada con propósito</span>
+      </h2>
+      <div class="divider"></div>
+      <p>Soy abogada, Coach Ontológico y Organizacional, especializada en Derecho de Familia, Sucesiones y Laboral. Con más de 15 años en la profesión independiente, acompaño a mis clientes con empatía, lenguaje simple y cercanía en cada proceso legal.</p>
+      <p style="margin-top:0.8rem;">Mi propósito es transformar el conflicto en oportunidades reales de cambio y claridad. Confianza, responsabilidad y dedicación son las bases de mi trabajo. No es el conflicto lo primero, sino la persona como un sistema integrado.</p>
+      <a href="#contacto" class="btn btn-rose">Contactarme</a>
+    </div>
+    <div class="sobre-cards">
+      <div class="sobre-card">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <h4>Formación académica</h4>
+        <p>Magister en Derecho de Familia y Niñez. Diplomada en Sucesiones y Contratos Inmobiliarios.</p>
+      </div>
+      <div class="sobre-card">
+        <i class="fa-solid fa-star"></i>
+        <h4>Coach Certificada ICF</h4>
+        <p>Coach Ontológico y Organizacional certificada por ICF, con foco en acompañamiento integral.</p>
+      </div>
+      <div class="sobre-card">
+        <i class="fa-solid fa-scale-balanced"></i>
+        <h4>+15 años de experiencia</h4>
+        <p>Ejercicio independiente desde hace más de 15 años, representando clientes en toda la Provincia de Buenos Aires.</p>
+      </div>
+      <div class="sobre-card">
+        <i class="fa-solid fa-heart"></i>
+        <h4>Acompañamiento empático</h4>
+        <p>Lenguaje simple, presencia real y compromiso genuino en cada proceso, sin importar su complejidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESPECIALIDADES -->
+<section id="especialidades">
+  <div class="espec-inner">
+    <div class="section-header">
+      <span class="eyebrow">Áreas de práctica</span>
+      <h2>
+        Mis especialidades
+        <span class="script">lo que puedo hacer por vos</span>
+      </h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="espec-grid">
+      <div class="espec-card">
+        <div class="espec-num">01</div>
+        <h3>Derecho de Familia</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle"></i>Divorcios y separaciones</li>
+          <li><i class="fa-solid fa-circle"></i>Cuotas alimentarias y aumentos</li>
+          <li><i class="fa-solid fa-circle"></i>Régimen de comunicación</li>
+          <li><i class="fa-solid fa-circle"></i>Cambios de apellido</li>
+          <li><i class="fa-solid fa-circle"></i>Permisos de viaje al exterior</li>
+          <li><i class="fa-solid fa-circle"></i>Conflictos de dinámica familiar</li>
+        </ul>
+      </div>
+      <div class="espec-card">
+        <div class="espec-num">02</div>
+        <h3>Sucesiones</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle"></i>Inscripción declaratoria de herederos</li>
+          <li><i class="fa-solid fa-circle"></i>Inicio y tramitación del proceso sucesorio</li>
+          <li><i class="fa-solid fa-circle"></i>Venta de bienes del sucesorio</li>
+          <li><i class="fa-solid fa-circle"></i>Particiones de herencia</li>
+          <li><i class="fa-solid fa-circle"></i>Cesiones de derechos hereditarios</li>
+          <li><i class="fa-solid fa-circle"></i>Asignación de administrador</li>
+        </ul>
+      </div>
+      <div class="espec-card">
+        <div class="espec-num">03</div>
+        <h3>Derecho Laboral</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle"></i>Representación en la Provincia de Buenos Aires</li>
+          <li><i class="fa-solid fa-circle"></i>Acuerdos extrajudiciales</li>
+          <li><i class="fa-solid fa-circle"></i>Mediaciones ante Ministerio de Trabajo</li>
+          <li><i class="fa-solid fa-circle"></i>Defensa de trabajadores y empleadores</li>
+        </ul>
+      </div>
+      <div class="espec-card">
+        <div class="espec-num">04</div>
+        <h3>Coach Jurídico</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle"></i>Sesiones de Coaching Legal individual</li>
+          <li><i class="fa-solid fa-circle"></i>Acompañamiento en procesos de cambio</li>
+          <li><i class="fa-solid fa-circle"></i>Transformar el conflicto en claridad</li>
+          <li><i class="fa-solid fa-circle"></i>Presencia, foco y estrategia integrada</li>
+        </ul>
+      </div>
+      <div class="espec-card">
+        <div class="espec-num">05</div>
+        <h3>Contratos e Inmobiliario</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle"></i>Redacción y revisión de contratos</li>
+          <li><i class="fa-solid fa-circle"></i>Contratos inmobiliarios y alquileres</li>
+          <li><i class="fa-solid fa-circle"></i>Ventas por tracto abreviado</li>
+          <li><i class="fa-solid fa-circle"></i>Títulos de dominio y escrituras</li>
+        </ul>
+      </div>
+      <div class="espec-card">
+        <div class="espec-num">06</div>
+        <h3>Asesoramiento Integral</h3>
+        <ul>
+          <li><i class="fa-solid fa-circle"></i>Consultas online y presenciales</li>
+          <li><i class="fa-solid fa-circle"></i>Atención personalizada y empática</li>
+          <li><i class="fa-solid fa-circle"></i>Lenguaje claro, sin tecnicismos</li>
+          <li><i class="fa-solid fa-circle"></i>"Mejor en el tiempo, mejor en el Derecho"</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="proceso-inner">
+    <div class="section-header">
+      <span class="eyebrow">Cómo trabajo</span>
+      <h2>
+        Tu proceso
+        <span class="script">paso a paso con vos</span>
+      </h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="pasos-wrap">
+    <div class="pasos">
+      <div class="paso">
+        <div class="paso-num">01</div>
+        <h3>Primera consulta</h3>
+        <p>Contame tu situación. Escucho, analizo y te explico las opciones legales en lenguaje claro, sin vueltas.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">02</div>
+        <h3>Diagnóstico y estrategia</h3>
+        <p>Evaluamos el caso en profundidad y definimos juntos la mejor estrategia, con foco en tus objetivos reales.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">03</div>
+        <h3>Acción y representación</h3>
+        <p>Me encargo de todo el proceso jurídico: escritos, mediaciones, audiencias y gestiones ante organismos.</p>
+      </div>
+      <div class="paso">
+        <div class="paso-num">04</div>
+        <h3>Cierre y seguimiento</h3>
+        <p>Te acompaño hasta el resultado final, con comunicación constante y transparencia en cada paso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="test-inner">
+    <div class="section-header">
+      <span class="eyebrow">Lo que dicen mis clientes</span>
+      <h2>
+        Testimonios
+        <span class="script">voces reales</span>
+      </h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-track-outer">
+        <div class="carousel-track" id="carouselTrack">
+
+          <div class="test-card">
+            <div class="test-quote">"</div>
+            <div class="test-header">
+              <div class="test-avatar">G</div>
+              <div>
+                <div class="test-name">Griselda R.</div>
+                <div class="test-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="test-body">Dejame decirte que como profesional sos un 10 de 10, tu apoyo emocional en todo el proceso no hay con qué pagarlo. Te vivo recomendando porque personas con tu humanidad y profesionalismo deberían abundar en los juzgados. Gracias por tanto.</p>
+          </div>
+
+          <div class="test-card">
+            <div class="test-quote">"</div>
+            <div class="test-header">
+              <div class="test-avatar">D</div>
+              <div>
+                <div class="test-name">Dario M.</div>
+                <div class="test-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="test-body">Una gran persona que trasladó su empatía y virtudes a su ámbito profesional. Sinceramente agradecido por estar después de tantos años y brindarme de corazón, compromiso y empatía, ayuda para transitar un momento tan complejo de mi vida.</p>
+          </div>
+
+          <div class="test-card">
+            <div class="test-quote">"</div>
+            <div class="test-header">
+              <div class="test-avatar">C</div>
+              <div>
+                <div class="test-name">Cintia Romina C.</div>
+                <div class="test-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="test-body">Para mí sos la mejor del mundo, y siempre te recomiendo. Una profesional increíble que sabe combinar el conocimiento legal con un trato humano que marca la diferencia.</p>
+          </div>
+
+          <div class="test-card">
+            <div class="test-quote">"</div>
+            <div class="test-header">
+              <div class="test-avatar">P</div>
+              <div>
+                <div class="test-name">Paola G.</div>
+                <div class="test-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="test-body">Gracias por su trabajo, el resultado superó todas mis expectativas. Además del seguimiento constante de cada actualización del caso, es una persona super comprometida. Siempre voy a estar agradecida.</p>
+          </div>
+
+          <div class="test-card">
+            <div class="test-quote">"</div>
+            <div class="test-header">
+              <div class="test-avatar">L</div>
+              <div>
+                <div class="test-name">Laila J. H.</div>
+                <div class="test-stars">
+                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p class="test-body">Ro, desde aquí muy conformes con tu acompañamiento emocional y legal con toda la situación que nos tocó transitar. Muy humano tu trato. Recomiendo y mucho éxito.</p>
+          </div>
+
+        </div><!-- /track -->
+      </div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+        <div class="carousel-dots" id="carouselDots"></div>
+        <button class="carousel-btn" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <span class="eyebrow">Empezá hoy</span>
+    <h2>
+      ¿Tenés una situación
+      <span class="script">que necesita solución?</span>
+    </h2>
+    <p>Agendemos una consulta online o presencial. Informate, sacate todas las dudas y tomá el control de tu proceso legal con acompañamiento real.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5491140268115" target="_blank" class="btn btn-rose">
+        <i class="fa-brands fa-whatsapp"></i> Escribirme por WhatsApp
+      </a>
+      <a href="#contacto" class="btn btn-outline">Enviar consulta</a>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="ig-inner">
+    <div class="section-header">
+      <span class="eyebrow">Seguime en Instagram</span>
+      <h2>
+        @abogadaycoachjuridico
+        <span class="script">contenido que transforma</span>
+      </h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="ig-grid">
+      <div class="ig-frame">
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DVeu4jVjWm4/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;padding:0;width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DVeu4jVjWm4/?utm_source=ig_embed&amp;utm_campaign=loading" style="background:#FFFFFF;line-height:0;padding:0;text-align:center;text-decoration:none;width:100%;" target="_blank"><div style="display:flex;flex-direction:row;align-items:center;"><div style="background-color:#F4F4F4;border-radius:50%;flex-grow:0;height:40px;margin-right:14px;width:40px;"></div><div style="display:flex;flex-direction:column;flex-grow:1;justify-content:center;"><div style="background-color:#F4F4F4;border-radius:4px;flex-grow:0;height:14px;margin-bottom:6px;width:100px;"></div><div style="background-color:#F4F4F4;border-radius:4px;flex-grow:0;height:14px;width:60px;"></div></div></div><div style="padding:19% 0;"></div><p style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;line-height:17px;margin-bottom:0;margin-top:8px;overflow:hidden;padding:8px 0 7px;text-align:center;text-overflow:ellipsis;white-space:nowrap;"><a href="https://www.instagram.com/reel/DVeu4jVjWm4/?utm_source=ig_embed&amp;utm_campaign=loading" style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;font-style:normal;font-weight:normal;line-height:17px;text-decoration:none;" target="_blank">Una publicación compartida por Rosana Tirelli (@abogadaycoachjuridico)</a></p></div></blockquote>
+      </div>
+      <div class="ig-frame">
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DVG14X7jkGF/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;padding:0;width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DVG14X7jkGF/?utm_source=ig_embed&amp;utm_campaign=loading" style="background:#FFFFFF;line-height:0;padding:0;text-align:center;text-decoration:none;width:100%;" target="_blank"><div style="display:flex;flex-direction:row;align-items:center;"><div style="background-color:#F4F4F4;border-radius:50%;flex-grow:0;height:40px;margin-right:14px;width:40px;"></div><div style="display:flex;flex-direction:column;flex-grow:1;justify-content:center;"><div style="background-color:#F4F4F4;border-radius:4px;flex-grow:0;height:14px;margin-bottom:6px;width:100px;"></div><div style="background-color:#F4F4F4;border-radius:4px;flex-grow:0;height:14px;width:60px;"></div></div></div><div style="padding:19% 0;"></div><p style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;line-height:17px;margin-bottom:0;margin-top:8px;overflow:hidden;padding:8px 0 7px;text-align:center;text-overflow:ellipsis;white-space:nowrap;"><a href="https://www.instagram.com/reel/DVG14X7jkGF/?utm_source=ig_embed&amp;utm_campaign=loading" style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;font-style:normal;font-weight:normal;line-height:17px;text-decoration:none;" target="_blank">Una publicación compartida por Rosana Tirelli (@abogadaycoachjuridico)</a></p></div></blockquote>
+      </div>
+      <div class="ig-frame">
+        <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/DTVc-_UjlGZ/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;padding:0;width:100%;"><div style="padding:16px;"><a href="https://www.instagram.com/reel/DTVc-_UjlGZ/?utm_source=ig_embed&amp;utm_campaign=loading" style="background:#FFFFFF;line-height:0;padding:0;text-align:center;text-decoration:none;width:100%;" target="_blank"><div style="display:flex;flex-direction:row;align-items:center;"><div style="background-color:#F4F4F4;border-radius:50%;flex-grow:0;height:40px;margin-right:14px;width:40px;"></div><div style="display:flex;flex-direction:column;flex-grow:1;justify-content:center;"><div style="background-color:#F4F4F4;border-radius:4px;flex-grow:0;height:14px;margin-bottom:6px;width:100px;"></div><div style="background-color:#F4F4F4;border-radius:4px;flex-grow:0;height:14px;width:60px;"></div></div></div><div style="padding:19% 0;"></div><p style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;line-height:17px;margin-bottom:0;margin-top:8px;overflow:hidden;padding:8px 0 7px;text-align:center;text-overflow:ellipsis;white-space:nowrap;"><a href="https://www.instagram.com/reel/DTVc-_UjlGZ/?utm_source=ig_embed&amp;utm_campaign=loading" style="color:#c9c8cd;font-family:Arial,sans-serif;font-size:14px;font-style:normal;font-weight:normal;line-height:17px;text-decoration:none;" target="_blank">Una publicación compartida por Rosana Tirelli (@abogadaycoachjuridico)</a></p></div></blockquote>
+      </div>
+    </div>
+    <div class="ig-cta">
+      <a href="https://www.instagram.com/abogadaycoachjuridico/" target="_blank" class="ig-handle">
+        <i class="fa-brands fa-instagram"></i> Ver más en Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="contacto-inner">
+    <div class="contacto-info">
+      <span class="eyebrow">Contacto</span>
+      <h2>
+        Agendemos
+        <span class="script">tu consulta</span>
+      </h2>
+      <div class="divider"></div>
+      <p>Completá el formulario o escribime directamente. Atiendo de forma online y presencial en la Provincia de Buenos Aires.</p>
+
+      <div class="c-item">
+        <div class="c-icon"><i class="fa-brands fa-whatsapp"></i></div>
+        <div class="c-txt"><span>WhatsApp</span><p>+54 9 11 4026-8115</p></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><i class="fa-regular fa-envelope"></i></div>
+        <div class="c-txt"><span>Email</span><p>drarosanatirelli@gmail.com</p></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><i class="fa-brands fa-instagram"></i></div>
+        <div class="c-txt"><span>Instagram</span><p>@abogadaycoachjuridico</p></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><i class="fa-brands fa-facebook"></i></div>
+        <div class="c-txt"><span>Facebook</span><p>Rosana Tirelli</p></div>
+      </div>
+      <div class="c-item">
+        <div class="c-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="c-txt"><span>Zona de cobertura</span><p>Provincia de Buenos Aires<br/>Consultas online — Todo el país</p></div>
+      </div>
+    </div>
+
+    <div class="contacto-form">
+      <form id="contactForm">
+        <div class="f-row">
+          <div class="f-group">
+            <label>Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre completo" required />
+          </div>
+          <div class="f-group">
+            <label>Teléfono</label>
+            <input type="tel" id="telefono" placeholder="+54 9 11 0000-0000" required />
+          </div>
+        </div>
+        <div class="f-group">
+          <label>Área de consulta</label>
+          <select id="area">
+            <option value="">Seleccioná un área</option>
+            <option>Derecho de Familia — Divorcios</option>
+            <option>Cuotas Alimentarias</option>
+            <option>Régimen de Comunicación</option>
+            <option>Sucesiones</option>
+            <option>Derecho Laboral</option>
+            <option>Coaching Jurídico</option>
+            <option>Contratos e Inmobiliario</option>
+            <option>Otra consulta</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label>Contame tu situación</label>
+          <textarea id="mensaje" placeholder="Describí brevemente tu caso para poder orientarte mejor..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-rose f-submit">
+          <i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAPA -->
+<div id="mapa">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272057.5!2d-62.0!3d-36.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb72aad49e753%3A0x84a17c7c12be5b16!2sProvincia%20de%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="./logo.png" alt="Rosana Tirelli" />
+        <p>Abogada & Coach Jurídico. Especializada en Familia, Sucesiones y Laboral. Más de 15 años acompañando procesos con empatía y compromiso.</p>
+        <div class="f-socials">
+          <a href="https://www.instagram.com/abogadaycoachjuridico/" target="_blank" class="f-social"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61581193500046" target="_blank" class="f-social"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://wa.me/5491140268115" target="_blank" class="f-social"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Especialidades</h4>
+        <ul>
+          <li><a href="#especialidades">Derecho de Familia</a></li>
+          <li><a href="#especialidades">Sucesiones</a></li>
+          <li><a href="#especialidades">Derecho Laboral</a></li>
+          <li><a href="#especialidades">Coaching Jurídico</a></li>
+          <li><a href="#especialidades">Contratos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="#sobre">Sobre mí</a></li>
+          <li><a href="#proceso">Cómo trabajo</a></li>
+          <li><a href="#testimonios">Testimonios</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="https://wa.me/5491140268115" target="_blank">+54 9 11 4026-8115</a></li>
+          <li><a href="mailto:drarosanatirelli@gmail.com">drarosanatirelli@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/abogadaycoachjuridico/" target="_blank">@abogadaycoachjuridico</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Rosana Tirelli — Abogada & Coach Jurídico. Todos los derechos reservados.</p>
+      <p>Desarrollado por <a href="https://www.instagram.com/sageedev/" target="_blank">@sageeDev</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5491140268115" target="_blank" class="wa-float" aria-label="WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+  // Instagram embeds
+  (function() {
+    if (window.instgrm) { window.instgrm.Embeds.process(); }
+    else {
+      var s = document.createElement('script');
+      s.async = true; s.src = '//www.instagram.com/embed.js';
+      document.body.appendChild(s);
+    }
+  })();
+
+  // Navbar scroll
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Hamburger
+  const hbg = document.getElementById('hamburger');
+  const mNav = document.getElementById('mobile-nav');
+  const overlay = document.getElementById('nav-overlay');
+  function toggleNav() {
+    const open = !mNav.classList.contains('open');
+    hbg.classList.toggle('open', open);
+    mNav.classList.toggle('open', open);
+    overlay.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  hbg.addEventListener('click', toggleNav);
+  overlay.addEventListener('click', toggleNav);
+  document.querySelectorAll('#mobile-nav a').forEach(a => a.addEventListener('click', () => {
+    hbg.classList.remove('open'); mNav.classList.remove('open');
+    overlay.classList.remove('open'); document.body.style.overflow = '';
+  }));
+
+  // Carrusel testimonios con autoplay
+  const track = document.getElementById('carouselTrack');
+  const trackOuter = document.querySelector('.carousel-track-outer');
+  const dotsContainer = document.getElementById('carouselDots');
+  const cards = track.querySelectorAll('.test-card');
+  let current = 0;
+  let autoplayTimer = null;
+
+  function getVisible() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  }
+
+  function totalSlides() { return Math.ceil(cards.length / getVisible()); }
+
+  function setSizes() {
+    const vis = getVisible();
+    const outerW = trackOuter.offsetWidth;
+    const gap = 24;
+    const cardW = (outerW - gap * (vis - 1)) / vis;
+    cards.forEach(c => {
+      c.style.flex = `0 0 ${cardW}px`;
+      c.style.width = `${cardW}px`;
+    });
+    track.style.gap = `${gap}px`;
+  }
+
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let i = 0; i < totalSlides(); i++) {
+      const d = document.createElement('button');
+      d.className = 'carousel-dot' + (i === current ? ' active' : '');
+      d.addEventListener('click', () => { goTo(i); resetAutoplay(); });
+      dotsContainer.appendChild(d);
+    }
+  }
+
+  function goTo(idx) {
+    const total = totalSlides();
+    current = ((idx % total) + total) % total;
+    const outerW = trackOuter.offsetWidth;
+    track.style.transform = `translateX(-${current * outerW}px)`;
+    buildDots();
+  }
+
+  function startAutoplay() {
+    autoplayTimer = setInterval(() => goTo(current + 1), 4000);
+  }
+
+  function resetAutoplay() {
+    clearInterval(autoplayTimer);
+    startAutoplay();
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => { goTo(current - 1); resetAutoplay(); });
+  document.getElementById('nextBtn').addEventListener('click', () => { goTo(current + 1); resetAutoplay(); });
+
+  // Pause on hover
+  const carouselWrap = document.querySelector('.carousel-wrap');
+  carouselWrap.addEventListener('mouseenter', () => clearInterval(autoplayTimer));
+  carouselWrap.addEventListener('mouseleave', () => startAutoplay());
+
+  window.addEventListener('resize', () => { setSizes(); current = 0; goTo(0); });
+  setSizes();
+  buildDots();
+  startAutoplay();
+
+  // Form WhatsApp
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nombre = document.getElementById('nombre').value;
+    const telefono = document.getElementById('telefono').value;
+    const area = document.getElementById('area').value;
+    const mensaje = document.getElementById('mensaje').value;
+    let txt = 'Hola Rosana, soy *' + nombre + '* y quiero consultarte.';
+    if (area) txt += '\n\n*Área:* ' + area;
+    if (mensaje) txt += '\n\n*Mi situación:*\n' + mensaje;
+    txt += '\n\n*Mi teléfono:* ' + telefono;
+    window.open('https://wa.me/5491140268115?text=' + encodeURIComponent(txt), '_blank');
+  });
+</script>
+</body>
+</html>
